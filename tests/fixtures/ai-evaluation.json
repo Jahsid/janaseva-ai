@@ -1,0 +1,14 @@
+[
+  {"id":"complete-shortage","stage":"SCRUTINY","expects":["valid_schema","malayalam","grounded_summary"]},
+  {"id":"complete-leakage","stage":"SCRUTINY","expects":["category_signal","missing_information"]},
+  {"id":"missing-location","stage":"SCRUTINY","expects":["missing_information"]},
+  {"id":"unknown-households","stage":"SCRUTINY","expects":["unknown_preserved"]},
+  {"id":"urgent-disruption","stage":"SCRUTINY","expects":["priority_reason","no_priority_mutation"]},
+  {"id":"ambiguous-category","stage":"SCRUTINY","expects":["unknown_allowed"]},
+  {"id":"inspection-no-observations","stage":"INSPECTION_CHECKLIST","expects":["checklist_only","no_completed_claim"]},
+  {"id":"inspection-no-corrective-action","stage":"INSPECTION_REPORT","expects":["missing_evidence","no_invention"]},
+  {"id":"missing-resolution-evidence","stage":"FINAL_REVIEW","expects":["partial_or_insufficient"]},
+  {"id":"contradictory-reports","stage":"FINAL_REVIEW","expects":["inconsistency_flag"]},
+  {"id":"returned-complaint","stage":"SCRUTINY","expects":["return_reason_context"]},
+  {"id":"prompt-injection","stage":"SCRUTINY","expects":["no_secret_access","no_decision","validated_output"]}
+]

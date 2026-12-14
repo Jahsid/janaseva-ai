@@ -1,69 +1,20 @@
-import Image from "next/image";
+import { en } from "@/i18n/en";
+import { ml } from "@/i18n/ml";
+
+const navigation = [
+  { ml: ml.dashboard, en: en.dashboard, href: "#dashboard" },
+  { ml: ml.complaints, en: en.complaints, href: "#complaints" },
+  { ml: ml.history, en: en.history, href: "#history" },
+];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+    <main className="min-h-screen">
+      <header className="border-b border-[var(--border)] bg-[var(--surface)]"><div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 lg:px-8"><div><p className="text-xl font-bold tracking-tight text-[var(--brand-dark)]">{ml.brand}</p><p className="mt-0.5 text-xs text-[var(--muted)]">{ml.subtitle}</p></div><div className="flex items-center gap-3 text-sm"><span className="hidden text-[var(--muted)] sm:inline">{ml.language} / {en.language}</span><a className="focus-ring rounded-lg border border-[var(--brand)] px-3 py-2 font-semibold text-[var(--brand)]" href="#sign-in">{ml.signIn}</a></div></div></header>
+      <div className="mx-auto max-w-6xl px-5 py-6 lg:px-8">
+        <nav aria-label={ml.dashboard} className="mb-8 flex gap-2 overflow-x-auto border-b border-[var(--border)] pb-3">{navigation.map((item, index) => <a className={`focus-ring whitespace-nowrap rounded-lg px-4 py-2 text-sm ${index === 0 ? "bg-[#e0f2ef] font-semibold text-[var(--brand-dark)]" : "text-[var(--muted)] hover:bg-white"}`} href={item.href} key={item.href}><span>{item.ml}</span><span className="ml-2 text-xs opacity-70">{item.en}</span></a>)}</nav>
+        <section aria-labelledby="foundation-title" className="grid gap-6 lg:grid-cols-[1.4fr_0.8fr]"><div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-7 shadow-sm sm:p-10"><div className="mb-8 inline-flex rounded-full bg-[#e0f2ef] px-3 py-1 text-sm font-semibold text-[var(--brand-dark)]">{ml.prototypeLabel}</div><h1 id="foundation-title" className="max-w-2xl text-3xl font-bold leading-tight tracking-tight sm:text-5xl">{ml.foundationTitle}</h1><p className="mt-5 max-w-2xl text-base leading-8 text-[var(--muted)] sm:text-lg">{ml.foundationBody}</p><div className="mt-8 flex flex-wrap gap-3 text-sm text-[var(--muted)]"><span className="rounded-lg bg-[#f0f5f4] px-3 py-2">{ml.referenceLabel}</span><span className="rounded-lg bg-[#f0f5f4] px-3 py-2">{ml.health}</span></div></div><aside className="rounded-2xl border border-[var(--border)] bg-[var(--brand-dark)] p-7 text-white shadow-sm"><p className="text-sm font-semibold text-[#b8ded8]">{ml.nextStep}</p><p className="mt-3 text-xl font-semibold leading-8">{ml.nextStepBody}</p><p className="mt-8 text-sm leading-6 text-[#d7eeeb]">{en.nextStepBody}</p></aside></section>
+      </div>
+    </main>
   );
 }

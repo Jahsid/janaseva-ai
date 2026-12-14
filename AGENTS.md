@@ -1,3 +1,15 @@
+# Janaseva AI engineering notes
+
+Janaseva AI is an independent Malayalam-first demonstration prototype for KWA-related grievance workflow. Use synthetic data only. Do not present it as an official Kerala government application.
+
+## Development rules
+
+- Keep the modular monolith simple: Next.js App Router, TypeScript, Tailwind, Supabase, Gemini.
+- Validate input and workflow transitions on the server. AI suggestions never make decisions.
+- Preserve append-only audit history and use atomic database transactions for workflow changes.
+- Never commit secrets or real citizen data. Use `.env.local`, based on `.env.example`.
+- Run `npm run lint`, `npm run typecheck`, `npm test`, and `npm run build` before handoff.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know
