@@ -147,7 +147,6 @@ Do not publish the shared password. Follow [demo-guide.md](docs/demo-guide.md) t
 - [Gemini setup](docs/gemini-setup.md)
 - [Deployment](docs/deployment.md)
 - [Test results](docs/test-results.md)
-- [Assignment traceability](docs/assignment-traceability.md)
 
 ## Known limitations
 
