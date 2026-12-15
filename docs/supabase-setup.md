@@ -20,7 +20,7 @@ DEMO_OFFICER_PASSWORD=use-a-long-local-secret
 
 Run the files in filename order in the Supabase SQL Editor or through the Supabase CLI: the four Phase 1–5 migrations plus corrective `202612140005_ai_logging_boundary_hardening.sql`. Review the SQL before applying. Do not rerun a partially applied migration blindly; inspect the project migration history first. The corrective migration removes authenticated RPC access to AI log persistence and grants it only to `service_role`.
 
-If the CLI is not linked, open the dedicated project’s Supabase Dashboard → SQL Editor and run each migration file as a separate query in this order. The Supabase publishable/service-role API keys cannot execute arbitrary DDL. Automated CLI execution requires `supabase login` plus `supabase link --project-ref <project-ref>`, or `supabase db push --db-url <postgres-connection-string>` with the database password. Neither an access token nor a database connection string/password is configured in this workspace. After each successful query, continue to the next file; do not run the seed until the fifth migration succeeds.
+If the CLI is not linked, open the dedicated project’s Supabase Dashboard → SQL Editor and run each migration file as a separate query in this order. The Supabase publishable/service-role API keys cannot execute arbitrary DDL. Automated CLI execution requires `supabase login` plus `supabase link --project-ref <project-ref>`, or `supabase db push --db-url <postgres-connection-string>` with the database password. After each successful query, continue to the next file; do not run the seed until the fifth migration succeeds.
 
 ## 3. Provision synthetic officers
 

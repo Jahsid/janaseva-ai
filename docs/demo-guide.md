@@ -1,10 +1,13 @@
 # Reviewer demonstration guide
 
-The demonstration requires a configured Supabase project, applied migrations, provisioned synthetic users and a configured Gemini key. Use the three synthetic accounts from `scripts/provision-demo-accounts.mjs`; retrieve the password from the private local setup, never from Git.
+Open <https://janaseva-ai-orcin.vercel.app/login>. Use the privately supplied demonstration password; it is intentionally not stored in this repository.
 
-1. Sign in as `receiving@janaseva.example`, create/open a water-shortage complaint, generate scrutiny assistance, edit the remarks and assign the field officer.
-2. Sign in as `field@janaseva.example`, open the assigned complaint, generate inspection assistance, enter synthetic observations/corrective action/evidence and submit.
-3. Sign in as `review@janaseva.example`, generate final-review assistance, edit remarks and independently approve, reject or return.
-4. Inspect the complaint timeline to distinguish AI assistance events from officer workflow decisions.
+1. Sign in as `receiving@janaseva.example`.
+2. Create or open a synthetic water-shortage complaint.
+3. Generate scrutiny assistance, review/edit the draft and start scrutiny.
+4. Assign the field officer and sign out.
+5. Sign in as `field@janaseva.example`, open the assigned complaint, enter synthetic observations, corrective action and evidence, then submit.
+6. Sign in as `review@janaseva.example`, generate final-review assistance and independently approve, reject or return the complaint.
+7. Inspect the timeline and distinguish AI assistance events from human workflow decisions.
 
-This guide is not a credential store and does not claim that a live demonstration environment is currently available.
+Field-stage AI verification was pending at the last confirmed evaluation; do not present it as verified until demonstrated live.

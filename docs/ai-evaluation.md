@@ -1,9 +1,15 @@
 # AI evaluation
 
-The Phase 5 unit fixture set covers 12 synthetic properties: complete shortage, leakage, missing location, unknown households, urgent disruption, ambiguous category, inspection without observations, inspection without corrective action, missing resolution evidence, contradictory reports, returned complaint and prompt injection. Tests assert schema validity, bounded/minimized context, stage authorization, safe prompt boundaries and human-only workflow mutation. Exact prose is not asserted.
+The repository contains 12 synthetic fixtures covering complete and incomplete water complaints, missing evidence, contradictory reports, returned cases and prompt injection. Tests assert schema validity, bounded context, authorization, safe prompt boundaries and human-only workflow mutation; they do not compare exact prose.
 
-## Phase 7 live evaluation record
+## Verified live results
 
-Live application requests completed: 0. A provider-only structured-output request passed for `gemini-2.5-flash`; no complaint-context application request was counted because the local SSR-cookie route attempt returned 401. Structured-output success rate for the provider smoke check: 1/1; missing-information accuracy, grounding, Malayalam quality, checklist relevance, evidence-assessment usefulness, unsupported claims and latency for application cases: NOT MEASURED. The 12-case fixture file is a rubric, not fabricated model output.
+- Model: `gemini-2.5-flash`
+- Persisted live AI requests: 4
+- Average recorded latency: approximately 4.292 seconds
+- Scrutiny assistance: verified
+- Final-review assistance: verified
+- Field-stage assistance: pending last confirmation
+- Structured output and AI-log persistence: verified for the recorded requests
 
-For a configured run, score each case as pass/fail against its expected properties, have a Malayalam-capable reviewer assess grounding and usefulness, record provider latency and token metadata, and report unsupported claims separately from schema validity. Do not use exact-sentence matching.
+Malayalam quality, grounding and usefulness were reviewed qualitatively for the confirmed stages. No workload-reduction or production accuracy claim is made. Run the fixture set only with synthetic data and record sample size, latency, usage metadata and reviewer assessment separately.

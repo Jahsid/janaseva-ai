@@ -1,11 +1,11 @@
-# Impact evaluation plan
+# Impact evaluation
 
-Phase 5 tests use synthetic fixtures and mocked Gemini behavior. No live model quality or efficiency improvement is claimed until credentials and authenticated scenarios are available.
+No operational efficiency improvement is claimed. The prototype uses synthetic data and a small live sample.
 
-## Phase 7 result
+The proposed pilot compares manual and AI-assisted handling of balanced shortage/leakage cases. Measure scrutiny comprehension time, missing-information identification time, inspection-report preparation time, final-review time, rework, evidence-detection precision/recall, AI acceptance/edit rate, unsupported suggestions, latency and officer satisfaction.
 
-Measured samples completed: 0. No timing or impact result is claimed because no live credentials, officers or browser session were available.
+Time reduction is calculated only from observed samples:
 
-Use a small synthetic complaint set balanced across shortage/leakage and low/high completeness. Compare officers using a manual workflow with officers using AI suggestions, randomizing order where practical.
+`((manual time - AI-assisted time) / manual time) × 100`
 
-Measure median scrutiny time, inspection-report preparation time, final-review time, missing-information detection precision/recall, rework frequency, priority recommendation agreement with a predefined rubric, SLA compliance against a clearly labelled prototype target, AI latency, and officer acceptance/edit rates. Record confidence intervals where sample size permits. Time reduction is `((manual time - AI-assisted time) / manual time) × 100`. Report measured results separately from hypotheses. A small synthetic experiment cannot establish real-world government operational effectiveness.
+Record the sample size, task order, reviewer rubric and limitations. A synthetic experiment cannot establish real-world government effectiveness; stakeholder validation and a larger controlled pilot are required.

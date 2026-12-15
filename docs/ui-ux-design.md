@@ -25,4 +25,4 @@ The complaint workspace reserves the priority/workspace area for a future stage-
 
 ## Limitations
 
-No formal WCAG audit, authenticated browser test, screenshot capture or live Supabase responsive test was possible because the required external credentials are not configured. The English switch currently focuses on shell/navigation labels; complete content translation remains a Phase 4 follow-up before submission.
+No formal WCAG audit or broad mobile study is claimed. Browser verification covered core complaint registration and workflow screens. The English switch currently focuses on shell/navigation labels; complete content translation remains partial.

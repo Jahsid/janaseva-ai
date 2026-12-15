@@ -10,4 +10,4 @@ Phase 5 uses one server-only Gemini adapter with fixed stage prompts; no generic
 - **ADR-006:** Implement complaint mutations as security-definer PostgreSQL functions so state changes, inspection inserts and audit events share one transaction.
 - **ADR-007:** A field return to scrutiny clears the active field assignment; a reviewing return to field preserves it for resubmission.
 - **ADR-008:** Use a responsive server-backed shell with Malayalam-first content, mobile complaint cards and no new charting/UI dependency.
-- **ADR-009:** Keep the Phase 5 AI panel as a visual contract only; no fabricated recommendations or nonfunctional generate button is shown in Phase 4.
+- **ADR-009:** Keep AI assistance contextual and human-controlled: generated recommendations are editable, copyable and apply only to existing form fields; no AI action submits a workflow transition.

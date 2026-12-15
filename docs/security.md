@@ -16,7 +16,7 @@ Phase 5 adds fixed prompts, minimized untrusted input, Zod output validation and
 
 ## Known limitations and follow-up
 
-- Live RLS tests require a configured Supabase project and were not run in this environment.
+- Live deployment and authenticated workflow checks were completed against the dedicated demonstration project. RLS and privileged-function boundaries remain subject to the documented synthetic-data test scope and should be rechecked before any real deployment.
 - Complaint mutations now use restricted security-definer PostgreSQL functions; no service-role client is used for officer operations.
 - PostgreSQL functions derive actors from `auth.uid()`, use a fixed search path, lock complaint rows and reject stale versions.
 - Workflow functions revoke public execution and grant only to `authenticated`; normal officer mutations do not use the service-role key.

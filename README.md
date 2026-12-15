@@ -1,26 +1,31 @@
 # Janaseva AI – ജനസേവ AI
 
-Malayalam-first, AI-assisted drinking-water grievance workflow prototype for an independent Kenpath demonstration. It is not an official Kerala Government or Kerala Water Authority application.
+Malayalam-first, AI-assisted drinking-water grievance workflow prototype for the Kenpath Full Stack AI Engineer assignment. Janaseva AI is an independent demonstration and is not an official Kerala Government or Kerala Water Authority application.
 
-## Live application
+## Live application and repository
 
-No public deployment URL is available. Supabase, Gemini, GitHub and Vercel access were unavailable in the execution environment, so deployment and live acceptance remain blocked.
+- Application: <https://janaseva-ai-orcin.vercel.app/login>
+- Repository: <https://github.com/Jahsid/janaseva-ai>
 
-## Problem statement
+The deployed demonstration uses synthetic complaints and synthetic officer accounts only.
 
-Water-shortage and leakage complaints require intake review, field verification, evidence review and clear history. Janaseva AI supports receiving officers, field officers and reviewing officers with a server-validated workflow and contextual AI suggestions that reduce drafting effort while keeping every decision with an officer.
+## Problem and service research
 
-## Government service research
+Drinking-water shortage and leakage complaints require intake review, field verification, evidence review and an accountable decision history. The prototype supports receiving officers, field officers and reviewing officers with a bounded, server-validated workflow.
 
-The prototype is informed by official KWA material: [KWA consumer grievances](https://kwa.kerala.gov.in/ml/consumer-grievances/), [Aqualoom](https://aqualoomnew.kwa.kerala.gov.in/) and the [KWA Administrative Report](https://kwa.kerala.gov.in/wp-content/uploads/2026/01/Administrative-report-2024-25-Approved.pdf). Public sources support the service domain and organizational context, but do not establish this prototype’s officer roles, routing rules, SLAs or priority weights. Those are explicitly demonstration assumptions; see [docs/government-process-research.md](docs/government-process-research.md).
+The service domain is informed by official public sources:
 
-## Target users
+- [KWA consumer grievances](https://kwa.kerala.gov.in/ml/consumer-grievances/)
+- [KWA Aqualoom portal](https://aqualoomnew.kwa.kerala.gov.in/)
+- [KWA Administrative Report 2024–25](https://kwa.kerala.gov.in/wp-content/uploads/2026/01/Administrative-report-2024-25-Approved.pdf)
+
+These sources establish the public service context, not the exact internal workflow implemented here. Officer roles, routing rules, priority weights and SLA assumptions are demonstration proposals; see [government-process-research.md](docs/government-process-research.md).
+
+## Target users and workflow
 
 - Receiving officer: registers complaints, performs initial scrutiny, reviews priority signals and assigns field work.
-- Field officer: inspects assigned complaints and records observations, corrective action and evidence.
-- Reviewing officer: assesses submitted documentation and independently approves, rejects or returns complaints.
-
-## Application workflow
+- Field officer: inspects assigned complaints and records observations, corrective action and textual evidence.
+- Reviewing officer: assesses documentation and independently approves, rejects or returns complaints.
 
 ```mermaid
 flowchart LR
@@ -29,21 +34,29 @@ flowchart LR
   C --> D[Final review]
   D --> E[Approve / resolved]
   D --> F[Reject]
-  D --> G[Return for evidence]
+  D --> G[Return for correction]
   G --> C
 ```
 
 ## Core features
 
-The local implementation includes Supabase Auth and RLS, role-aware dashboard and prioritized complaint queue, deterministic priority scoring and overrides, transactional workflow transitions, inspection history, append-only audit timeline, Malayalam-first responsive screens, synthetic seed data and idempotent demo-account provisioning.
+- Supabase Auth with active officer profiles and role authorization.
+- PostgreSQL RLS and transactional workflow functions.
+- Prioritized complaint dashboard with deterministic, explainable scoring and officer overrides.
+- Scrutiny, field verification and final review stages.
+- Preserved inspection history and append-only activity timeline.
+- Malayalam-first responsive interface with partial English switching.
+- Idempotent demo-account provisioning and synthetic seed data.
 
-## AI assistance
+## Contextual AI assistance
 
-The server-only Gemini service provides structured, editable suggestions for initial scrutiny, field inspection/checklist and final review. Prompts are versioned, case text is untrusted input, output is Zod-validated, context is minimized and recommendations are tied to complaint versions. AI cannot approve, reject, return, assign, change priority or submit inspection findings. Missing configuration leaves the manual workflow available.
+The server-only Gemini service uses `gemini-2.5-flash` and versioned prompts for:
 
-## Malayalam-first experience
+- Initial scrutiny: summary, missing information, priority suggestion and draft remarks.
+- Field verification: inspection checklist and inspection-report drafting from entered observations.
+- Final review: evidence assessment, missing evidence and draft review remarks.
 
-Malayalam is the default language for login, navigation, workflow labels, AI status and officer guidance. The shell is responsive for field-worker screens. English support is partial and should not be treated as complete bilingual localization.
+Responses are structured, Zod-validated, bounded and tied to the complaint version. Officers can edit, copy or apply drafts to an existing form, but must independently submit every workflow action. AI cannot approve, reject, return, assign, change authoritative priority or submit inspection findings.
 
 ## Architecture
 
@@ -53,10 +66,12 @@ flowchart LR
   Next --> Auth[Supabase Auth]
   Next --> DB[(PostgreSQL + RLS)]
   Next --> WF[Transactional workflow functions]
-  Next --> AI[Server-only Gemini service]
-  AI --> Log[Restricted AI log/audit RPC]
+  Next --> AI[Server-only AI service]
   AI --> Gemini[Google Gemini]
+  AI --> Log[Restricted AI log and audit RPC]
 ```
+
+The application is a modular monolith. PostgreSQL transactions and row locks protect workflow/audit consistency. AI has no tools or workflow mutation capability. A server-only service-role boundary is used only for validated AI log/timeline persistence; this trade-off is documented in [security.md](docs/security.md).
 
 ## Database design
 
@@ -70,49 +85,81 @@ erDiagram
   profiles ||--o{ ai_assistance_logs : requests
 ```
 
-Five migrations are included: four base/Phase 5 migrations plus corrective AI logging-boundary hardening. See [docs/database-design.md](docs/database-design.md) and [docs/supabase-setup.md](docs/supabase-setup.md).
-
-## Technical decisions
-
-Next.js App Router keeps the prototype simple and deployable. Supabase provides Auth, PostgreSQL and RLS. The modular monolith avoids unnecessary service orchestration. PostgreSQL transactions and row locks protect workflow/audit consistency; the state machine prevents invalid transitions. Deterministic priority scoring stays explainable and cannot be replaced by AI suggestions. Structured Gemini output is validated before display. AI has no workflow tools, and append-only audit events separate human decisions from assistance. A server-only service-role boundary is used only for validated AI log/timeline persistence; this is a deliberate privileged-credential trade-off documented in [docs/security.md](docs/security.md).
-
-## Impact and evaluation
-
-No live Gemini evaluation or human timing experiment was possible. The evaluation rubric, 12 synthetic cases and manual-versus-AI experiment design are documented in [docs/ai-evaluation.md](docs/ai-evaluation.md) and [docs/impact-evaluation.md](docs/impact-evaluation.md). No efficiency improvement is claimed.
+Five migrations are included in `supabase/migrations/`, including AI logging-boundary hardening. See [database-design.md](docs/database-design.md) and [supabase-setup.md](docs/supabase-setup.md).
 
 ## Security and privacy
 
-Authentication, officer roles, complaint access, workflow transitions and priority overrides are checked server-side and in PostgreSQL functions. RLS protects reads; ordinary clients cannot execute the privileged AI logging RPC. Gemini and service-role keys are server-only. Synthetic data is required. Complaint text is treated as untrusted prompt content; prompt injection cannot be completely eliminated through prompting alone.
+Officer identity and role are derived server-side. RLS governs reads, PostgreSQL functions validate workflow actors and expected versions, and audit history is append-only to ordinary clients. Gemini and service-role credentials remain server-side. Complaint text is treated as untrusted prompt content; prompt injection cannot be completely eliminated through prompting alone. The public demonstration uses synthetic data and is not approved for real citizen records.
+
+## Evaluation and impact
+
+At the last verified run:
+
+- 19 automated tests passed.
+- Four live AI requests were persisted successfully.
+- Recorded average AI latency was approximately 4.292 seconds.
+- Live scrutiny and final-review AI assistance were verified.
+- Field-stage AI verification remained pending.
+- No workload-reduction claim is made. A future manual-versus-AI study is defined in [impact-evaluation.md](docs/impact-evaluation.md).
+
+The evaluation uses expected properties rather than exact generated sentences. A small synthetic evaluation cannot establish real-world government effectiveness.
 
 ## Local setup (Windows PowerShell)
 
-Prerequisites: Node.js 20+ and a dedicated Supabase demonstration project.
+Prerequisites: Node.js 22+, npm, a dedicated Supabase demonstration project and a Gemini API key for AI features.
 
 ```powershell
 npm install
 Copy-Item .env.example .env.local
-# Edit .env.local with the required values for the dedicated Supabase demonstration project
+# Edit .env.local; never commit it
 # Apply migrations 202612140001 through 202612140005 in order
-npm run provision:demo
-# Run supabase/seed.sql in the same project
-npm run dev
+npm.cmd run provision:demo
+# Execute supabase/seed.sql in the same dedicated project
+npm.cmd run dev
 ```
 
-`provision:demo` uses Node.js 22's native `--env-file=.env.local` support. It validates the three provisioning variables without printing their values, then creates or updates only the three synthetic officer accounts. Keep `.env.local` untracked.
+Required variables are listed in [.env.example](.env.example). `DEMO_OFFICER_PASSWORD` is provisioning-only and must not be configured in Vercel. Run the final checks before handoff:
 
-Required runtime variables are documented in [.env.example](.env.example) and [docs/deployment.md](docs/deployment.md). Run `npm run typecheck`, `npm run lint`, `npm test` and `npm run build` before handoff.
+```powershell
+npm.cmd run typecheck
+npm.cmd run lint
+npm.cmd test
+npm.cmd run build
+```
 
 ## Demonstration guide
 
-Use the synthetic accounts `receiving@janaseva.example`, `field@janaseva.example` and `review@janaseva.example` after private provisioning. Follow [docs/demo-guide.md](docs/demo-guide.md). Passwords are intentionally not committed.
+Use the privately provisioned accounts:
+
+- `receiving@janaseva.example` — receiving officer
+- `field@janaseva.example` — field officer
+- `review@janaseva.example` — reviewing officer
+
+Do not publish the shared password. Follow [demo-guide.md](docs/demo-guide.md) to create a synthetic complaint, generate stage-specific assistance, edit drafts and independently complete workflow actions.
+
+## Documentation
+
+- [Architecture](docs/architecture.md)
+- [Workflow](docs/workflow.md)
+- [AI design](docs/ai-design.md)
+- [Security](docs/security.md)
+- [Supabase setup](docs/supabase-setup.md)
+- [Gemini setup](docs/gemini-setup.md)
+- [Deployment](docs/deployment.md)
+- [Test results](docs/test-results.md)
+- [Assignment traceability](docs/assignment-traceability.md)
 
 ## Known limitations
 
-This is a simplified workflow, not an official KWA process. It uses synthetic data, bounded dashboard queries and limited public research. English localization is partial. Live Supabase/Gemini, browser/mobile, accessibility, GitHub and Vercel verification are pending. AI can be unreliable and must be reviewed. Three development-tool audit findings remain in Vitest; production dependencies have no audit findings. The small evaluation set cannot establish operational effectiveness.
-
-## Future improvements
-
-Complete live integration and browser testing, conduct stakeholder validation, run a larger controlled evaluation, improve accessibility and complete English localization.
+- The workflow is a simplified proposal, not verified KWA internal procedure.
+- Demonstration data is synthetic.
+- English localization is partial; Malayalam is the default.
+- Field-stage AI verification was pending at the last confirmed evaluation.
+- No officer interviews or private operational records were used.
+- AI suggestions require human review and may be incomplete or incorrect.
+- The dashboard uses bounded queries.
+- Development-tool audit findings remain documented; production dependencies had no findings in the last check.
+- No formal accessibility audit or broad mobile study is claimed.
 
 ## Disclaimer
 
